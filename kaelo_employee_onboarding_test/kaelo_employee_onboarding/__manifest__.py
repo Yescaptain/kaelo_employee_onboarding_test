@@ -7,6 +7,7 @@
     'data': [
         'security/ir.model.access.csv',
         'views/employee_onboarding_views.xml',
+        'wizard/staff_import_wizard_views.xml',
     ],
     'installable': True,
     'application': False,
