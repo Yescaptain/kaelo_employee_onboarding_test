@@ -4,4 +4,9 @@ class EmployeeOnboarding(models.Model):
     _name = 'employee.onboarding'
     _description = 'Employee Onboarding'
 
-    # create a view,action and menu for this model as well
+    #employee onboarding fields
+    full_name = fields.Char(string='Full Name')
+    id_number = fields.Char(string='ID Number')
+    date_of_birth = fields.Date(string='Date of Birth')
+    employee_number = fields.Char(string='Employee Number')
+    email = fields.Char(string='Email Address')

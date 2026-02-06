@@ -1,26 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-  <record id="view_staff_import_wizard" model="ir.ui.view">
-    <field name="name">employee.onboarding.import.wizard</field>
-    <field name="model">employee.onboarding.import</field>
-    <field name="arch" type="xml">
-      <form string="Import Employee Onboarding">
-        <group>
-          <field name="csv_file" filename="filename"/>
-        </group>
-        <footer>
-          <button string="Import" type="object" name="action_import" class="btn-primary"/>
-          <button string="Cancel" class="btn-secondary" special="cancel"/>
-        </footer>
-      </form>
-    </field>
-  </record>
-  <menuitem id="kaelo_onboarding_menu" name="Kaelo Onboarding" sequence="10"/>
-  <record id="action_staff_import" model="ir.actions.act_window">
-    <field name="name">Import Staff</field>
-    <field name="res_model">employee.onboarding.import</field>
-    <field name="view_mode">form</field>
-    <field name="target">new</field>
-  </record>
-  <menuitem id="kaelo_staff_import_action" name="Import Staff"
-            parent="kaelo_onboarding_menu" action="action_staff_import"/>
+
+    <record id="view_employee_onboarding_tree" model="ir.ui.view">
+        <field name="name">employee.onboarding.tree</field>
+        <field name="model">employee.onboarding</field>
+        <field name="arch" type="xml">
+            <tree edit="false" delete="false" create="false" string="Employee Onboarding">
+                <field name="full_name"/>
+                <field name="employee_number"/>
+                <field name="id_number"/>
+                <field name="email"/>
+                <field name="date_of_birth"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_employee_onboarding_form" model="ir.ui.view">
+        <field name="name">employee.onboarding.form</field>
+        <field name="model">employee.onboarding</field>
+        <field name="arch" type="xml">
+            <form edit="false" delete="false" create="false" string="Employee Onboarding">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="full_name"/>
+                            <field name="employee_number"/>
+                            <field name="id_number"/>
+                        </group>
+                        <group>
+                            <field name="email"/>
+                            <field name="date_of_birth"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_employee_onboarding" model="ir.actions.act_window">
+        <field name="name">Employee Onboarding</field>
+        <field name="res_model">employee.onboarding</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_employee_onboarding_root"
+              name="Employee Onboarding"
+              sequence="10"/>
+
+    <menuitem id="menu_employee_onboarding"
+              name="Onboarding Records"
+              parent="menu_employee_onboarding_root"
+              action="action_employee_onboarding"
+              sequence="10"/>
+
 </odoo>
