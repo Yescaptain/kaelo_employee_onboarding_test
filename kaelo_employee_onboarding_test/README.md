@@ -1,83 +1,115 @@
-# Kaelo Odoo 17 Employer Onboarding Test
+# Kaelo Odoo 17 Employer Onboarding Module
 
 **Odoo Community Technical Assessment: Junior Python Developer – Employer Onboarding (Staff List Automation)**
 
 ## Overview
 
-Kaelo receives monthly staff lists (CSV/Excel) from clients. These need to be validated and uploaded into Odoo as new `employee.onboarding` records.
+This module implements an **Employee Onboarding** system in Odoo 17.  
+It provides:
 
-This 1-hour test evaluates your understanding of Odoo model design, Python scripting, error handling, and basic Git workflow.
+- A custom model `employee.onboarding`
+- A menu item, action, and view to manage onboarding records
+- A CSV import wizard `employee.onboarding.import` to bulk import employee data
 
-## Scenario
+Features
 
-You will work on an Odoo 17 Community instance (via Docker Compose). A minimal repository is provided for you to fork.
+### 1. Model Design
 
-## Test Requirements
+Defines new fields in the model:
 
-1. **Model Design**  
-   Create an Odoo model `employee.onboarding` with fields:
-   - `full_name`: Full Name
-   - `id_number`: ID Number
-   - `date_of_birth`: Date of Birth
-   - `employee_number`: Employee Number
-   - `email`: Email Address
- 
-   Create a view,action,menu item for this model
+**`employee.onboarding`**:
 
-2. **Import Function**  
-   Implement a wizard (`employee.onboarding.import`) that reads `sample_data/staff_list.csv`:
-   - Validate that **ID Number**, **Full Name**, and **Date of Birth** are not empty.
-   - Standardise `date_of_birth` format (DD/MM/YYYY).
-   - Check for duplicate `employee_number` entries.
-   - For valid rows, create `employee.onboarding` records.
+| Field Name        | Field Label        | Description |
+|------------------|--------------------|-------------|
+| `full_name`      | Full Name          | Employee full name |
+| `id_number`      | ID Number          | Unique ID number |
+| `date_of_birth`  | Date of Birth      | Employee DOB |
+| `employee_number`| Employee Number    | Unique employee number |
+| `email`          | Email Address      | Employee email |
 
-3. **Error Handling & Feedback**  
-   - Invalid or duplicate rows should **not** be imported.
-   - Output a summary of successes and failures (console log or via `UserError`).
+---
 
-4. **Git & Submission**  
-   - Fork this repo.
-   - Create a branch named `import-<your_initials>`.
-   - Commit logically and push your changes.
-   - Open a PR against `main` within 1 hour, with a README update on how to run your solution.
+### 2. UI Elements
+
+Includes:
+
+- **Form view** and **Tree view**
+- **Menu item** under a custom top-level menu
+- **Action** to open the onboarding list
+
+---
+
+### 3. Import Wizard
+
+Implements a wizard: **`employee.onboarding.import`**  
+This wizard reads data from:
+
+sample_data/staff_list.csv
+
+
+#### Import Rules:
+
+- **Required fields**:  
+  - ID Number  
+  - Full Name  
+  - Date of Birth  
+
+- **Date format standardization**  
+  Converts DOB to **DD/MM/YYYY**
+
+- **Duplicate checking**  
+  Prevents duplicate `employee_number` entries:
+  - within the CSV file
+  - existing in the database
+
+- **Valid rows only**  
+  Only valid rows are imported.
+
+---
+
+### 4. Error Handling & Feedback
+
+- Invalid or duplicate rows are **not imported**
+- A summary of results is displayed using `UserError`
+- Summary includes:
+  - number of records imported
+  - number of failed rows
+  - detailed error messages per row
+
+---
 
 ## Setup & Run
 
 ```bash
-git clone <your-fork-url>
+git clone https://github.com/reitumetsemametja/kaelo_employee_onboarding_test.git
 cd kaelo_employee_onboarding_test
 docker-compose up -d
-# In a browser, go to http://localhost:8069
-# Create database "test" and install "Kaelo Employee Onboarding"
-# If your module doesnt show up, go to settings menu, activate dev mode, and then go update your apps list
-# Navigate to Kaelo Onboarding > Import Staff, upload the CSV, and click Import.
-# Take a screenshot of your employees list and add it to the main directory when opening your PR
-```
+---
 
-## Sample CSV (`sample_data/staff_list.csv`)
+## How to Install
 
-```csv
-full_name,id_number,date_of_birth,employee_number,email
-John Doe,8001015009087,01/01/1980,EMP001,john.doe@example.com
-Jane Smith,9002026009088,02/02/1990,EMP002,jane.smith@example.com
-,9003037009089,03/03/1990,EMP003,missing.name@example.com    # ❌ missing full_name
-Bob Brown,,04/04/1985,EMP004,bob.brown@example.com           # ❌ missing id_number
-Alice Green,9105058009081,05/05/3000,EMP005,alice.green@example.com  # ❌ future DOB
-Tom Tailor,9206069009082,06/06/1992,EMP001,tom.tailor@example.com    # ❌ duplicate employee_number
-```
-
-## Evaluation Criteria
-
-| Criterion           | Expectation                                          |
-|---------------------|------------------------------------------------------|
-| Correctness         | Only valid rows imported; duplicates/errors handled. |
-| Code Quality        | Clear, modular Python and Odoo conventions.          |
-| Error Handling      | Informative feedback; no unhandled exceptions.       |
-| Git Workflow        | Clean commits; descriptive PR.                       |
+1. Update app list
+2. Install the module
 
 ---
 
-**Contact**  
-Kaelo Risk (Pty) Ltd  
-2nd Floor, The Oval - East Wing, Wanderers Office Park, 52 Corlett Drive, Illovo, 2196  
-Tel: 011 759 9600 | Email: service@kaelo.co.za | Web: www.kaelo.co.za
+## How to Run the Import
+
+1. Go to **Employee Onboarding Menu Item**
+2. Open **Import Wizard**
+3. Click **Import Button**
+4. The wizard reads `sample_data/staff_list.csv`
+5. Results are shown in a popup
+
+---
+
+## Notes
+- If docker compose up -d exits with a odoo database initialisation error, kindly run docker compose run --rm odoo odoo -d odoo -i base --stop-after-init && docker compose up
+- The import wizard reads from a fixed file path in the module but can also select from the file system if a different upload is preferred.
+- The module includes basic ACLs to restrict access.
+
+---
+
+## Contact
+
+For any issues or enhancements, please contact Reitumetse Mametja - reitumetsemametja@yahoo.com.
