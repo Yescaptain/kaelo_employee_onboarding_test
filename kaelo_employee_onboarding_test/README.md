@@ -2,11 +2,37 @@
 
 **Odoo Community Technical Assessment: Junior Python Developer – Employer Onboarding (Staff List Automation)**
 
-## Overview
+## Solution Overview
 
-Kaelo receives monthly staff lists (CSV/Excel) from clients. These need to be validated and uploaded into Odoo as new `employee.onboarding` records.
+This solution implements a complete employee onboarding module for Odoo 17 with:
 
-This 1-hour test evaluates your understanding of Odoo model design, Python scripting, error handling, and basic Git workflow.
+- **Model Design**: `employee.onboarding` model with all required fields
+- **Views**: Tree view, form view, and search view for employee records
+- **Import Wizard**: CSV import with comprehensive validation
+- **Error Handling**: Detailed feedback on import results
+
+## Features Implemented
+
+### 1. Employee Onboarding Model
+- `full_name` (Char): Full Name - required
+- `id_number` (Char): ID Number - required
+- `date_of_birth` (Date): Date of Birth - required
+- `employee_number` (Char): Employee Number - required, unique constraint
+- `email` (Char): Email Address
+
+### 2. Import Wizard Validations
+The wizard validates CSV data with the following rules:
+- ✅ **Full Name**: Must not be empty
+- ✅ **ID Number**: Must not be empty
+- ✅ **Date of Birth**: Must not be empty, must be in DD/MM/YYYY format, must not be in the future
+- ✅ **Employee Number**: Must be unique (no duplicates in database or within import file)
+
+### 3. Error Handling
+- Invalid rows are skipped and logged
+- Detailed error messages identify which rows failed and why
+- Console logging for debugging
+- UserError popup shows summary and all errors
+- Successful imports show notification and redirect to employee list
 
 ## Scenario
 
@@ -44,14 +70,40 @@ You will work on an Odoo 17 Community instance (via Docker Compose). A minimal r
 ## Setup & Run
 
 ```bash
+# Clone the repository
 git clone <your-fork-url>
 cd kaelo_employee_onboarding_test
+
+# Start Odoo with Docker
 docker-compose up -d
+
+# Wait for containers to start (about 30 seconds)
 # In a browser, go to http://localhost:8069
-# Create database "test" and install "Kaelo Employee Onboarding"
-# If your module doesnt show up, go to settings menu, activate dev mode, and then go update your apps list
-# Navigate to Kaelo Onboarding > Import Staff, upload the CSV, and click Import.
-# Take a screenshot of your employees list and add it to the main directory when opening your PR
+
+# Create database:
+# 1. Database Name: test
+# 2. Email: admin
+# 3. Password: admin
+
+# Install the module:
+# 1. Go to Apps menu
+# 2. Remove 'Apps' filter from search
+# 3. Search for "Kaelo Employee Onboarding"
+# 4. Click Install
+# Note: If module doesn't show, go to Settings > Developer Mode, then Apps > Update Apps List
+
+# Test the import:
+# 1. Navigate to Kaelo Onboarding > Import Staff
+# 2. Upload the sample_data/staff_list.csv file
+# 3. Click Import
+
+# Expected result:
+# - 2 records successfully imported (John Doe, Jane Smith)
+# - 4 records rejected with detailed error messages:
+#   - Row 4: missing full_name
+#   - Row 5: missing id_number  
+#   - Row 6: future date of birth
+#   - Row 7: duplicate employee_number (EMP001)
 ```
 
 ## Sample CSV (`sample_data/staff_list.csv`)
@@ -64,6 +116,26 @@ Jane Smith,9002026009088,02/02/1990,EMP002,jane.smith@example.com
 Bob Brown,,04/04/1985,EMP004,bob.brown@example.com           # ❌ missing id_number
 Alice Green,9105058009081,05/05/3000,EMP005,alice.green@example.com  # ❌ future DOB
 Tom Tailor,9206069009082,06/06/1992,EMP001,tom.tailor@example.com    # ❌ duplicate employee_number
+```
+
+## Project Structure
+
+```
+kaelo_employee_onboarding/
+├── __init__.py
+├── __manifest__.py
+├── models/
+│   ├── __init__.py
+│   └── employee_onboarding.py      # Main model definition
+├── wizard/
+│   ├── __init__.py
+│   └── staff_import_wizard.py      # Import wizard with validations
+├── views/
+│   └── employee_onboarding_views.xml  # All views, actions, menus
+├── security/
+│   └── ir.model.access.csv         # Access rights
+└── tests/
+    └── test_import.py              # Unit tests (optional)
 ```
 
 ## Evaluation Criteria
