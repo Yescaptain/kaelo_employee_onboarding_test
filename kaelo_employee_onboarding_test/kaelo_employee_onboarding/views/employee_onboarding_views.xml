@@ -1,4 +1,57 @@
 <odoo>
+  <!-- Employee Onboarding Tree View -->
+  <record id="view_employee_onboarding_tree" model="ir.ui.view">
+    <field name="name">employee.onboarding.tree</field>
+    <field name="model">employee.onboarding</field>
+    <field name="arch" type="xml">
+      <tree string="Employee Onboarding">
+        <field name="employee_number"/>
+        <field name="full_name"/>
+        <field name="id_number"/>
+        <field name="date_of_birth"/>
+        <field name="email"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- Employee Onboarding Form View -->
+  <record id="view_employee_onboarding_form" model="ir.ui.view">
+    <field name="name">employee.onboarding.form</field>
+    <field name="model">employee.onboarding</field>
+    <field name="arch" type="xml">
+      <form string="Employee Onboarding">
+        <sheet>
+          <group>
+            <group>
+              <field name="full_name"/>
+              <field name="id_number"/>
+              <field name="date_of_birth"/>
+            </group>
+            <group>
+              <field name="employee_number"/>
+              <field name="email"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Employee Onboarding Search View -->
+  <record id="view_employee_onboarding_search" model="ir.ui.view">
+    <field name="name">employee.onboarding.search</field>
+    <field name="model">employee.onboarding</field>
+    <field name="arch" type="xml">
+      <search string="Employee Onboarding">
+        <field name="full_name"/>
+        <field name="employee_number"/>
+        <field name="id_number"/>
+        <field name="email"/>
+      </search>
+    </field>
+  </record>
+
+  <!-- Staff Import Wizard View -->
   <record id="view_staff_import_wizard" model="ir.ui.view">
     <field name="name">employee.onboarding.import.wizard</field>
     <field name="model">employee.onboarding.import</field>
@@ -6,6 +59,7 @@
       <form string="Import Employee Onboarding">
         <group>
           <field name="csv_file" filename="filename"/>
+          <field name="filename" invisible="1"/>
         </group>
         <footer>
           <button string="Import" type="object" name="action_import" class="btn-primary"/>
@@ -14,13 +68,36 @@
       </form>
     </field>
   </record>
+
+  <!-- Main Menu -->
   <menuitem id="kaelo_onboarding_menu" name="Kaelo Onboarding" sequence="10"/>
+
+  <!-- Employee Onboarding Action -->
+  <record id="action_employee_onboarding" model="ir.actions.act_window">
+    <field name="name">Employees</field>
+    <field name="res_model">employee.onboarding</field>
+    <field name="view_mode">tree,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        No employees found!
+      </p>
+      <p>
+        Use the Import Staff menu to import employee data from CSV files.
+      </p>
+    </field>
+  </record>
+
+  <!-- Staff Import Wizard Action -->
   <record id="action_staff_import" model="ir.actions.act_window">
     <field name="name">Import Staff</field>
     <field name="res_model">employee.onboarding.import</field>
     <field name="view_mode">form</field>
     <field name="target">new</field>
   </record>
-  <menuitem id="kaelo_staff_import_action" name="Import Staff"
-            parent="kaelo_onboarding_menu" action="action_staff_import"/>
+
+  <!-- Menu Items -->
+  <menuitem id="kaelo_employee_list_menu" name="Employees"
+            parent="kaelo_onboarding_menu" action="action_employee_onboarding" sequence="1"/>
+  <menuitem id="kaelo_staff_import_menu" name="Import Staff"
+            parent="kaelo_onboarding_menu" action="action_staff_import" sequence="2"/>
 </odoo>
