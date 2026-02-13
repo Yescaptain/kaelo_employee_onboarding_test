@@ -74,23 +74,31 @@ You will work on an Odoo 17 Community instance (via Docker Compose). A minimal r
 git clone <your-fork-url>
 cd kaelo_employee_onboarding_test
 
-# Start Odoo with Docker
+# Start the PostgreSQL database container first
+docker-compose up -d db
+
+# Wait a few seconds for PostgreSQL to be ready
+sleep 5
+
+# Initialize the Odoo database with base module
+docker-compose run --rm odoo odoo -i base -d test --db_host=db --db_user=odoo --db_password=odoo --stop-after-init
+
+# Start all containers normally
 docker-compose up -d
 
-# Wait for containers to start (about 30 seconds)
+# Wait for Odoo to fully start (about 30 seconds)
 # In a browser, go to http://localhost:8069
 
-# Create database:
-# 1. Database Name: test
-# 2. Email: admin
-# 3. Password: admin
+# Login credentials:
+# - Email: admin
+# - Password: admin
 
 # Install the module:
 # 1. Go to Apps menu
-# 2. Remove 'Apps' filter from search
-# 3. Search for "Kaelo Employee Onboarding"
-# 4. Click Install
-# Note: If module doesn't show, go to Settings > Developer Mode, then Apps > Update Apps List
+# 2. Click "Update Apps List" if prompted, or go to Settings > Developer Mode first
+# 3. Remove 'Apps' filter from search bar
+# 4. Search for "Kaelo Employee Onboarding"
+# 5. Click Install
 
 # Test the import:
 # 1. Navigate to Kaelo Onboarding > Import Staff
@@ -104,6 +112,15 @@ docker-compose up -d
 #   - Row 5: missing id_number  
 #   - Row 6: future date of birth
 #   - Row 7: duplicate employee_number (EMP001)
+
+# To view logs:
+docker-compose logs -f odoo
+
+# To stop:
+docker-compose down
+
+# To stop and remove database (fresh start):
+docker-compose down -v
 ```
 
 ## Sample CSV (`sample_data/staff_list.csv`)
